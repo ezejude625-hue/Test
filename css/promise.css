@@ -1,0 +1,156 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Jetbrains Mono', sans-serif;
+    background: #020D19;
+    color: #FEFFFC;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    /* justify-content: center;
+    align-items: center; */
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    margin: 3rem auto 1rem;
+}
+
+.header h1 {
+    margin-bottom: 1rem;
+}
+
+.refresh-btn {
+    background: #3498db;
+    color: #FEFFFC;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: background 0.2s ease-in-out, opacity 0.2s ease-in-out;
+    will-change: background, opacity;
+}
+
+.refresh-btn:hover:not(:disabled) {
+    background: #2980b9;
+}
+
+.refresh-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* DISPLAY */
+.display {
+    display: grid;
+    place-items: center;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 1rem;
+    margin: 2rem;
+}
+
+.card {
+    background: #FEFFFC;
+    color: #020D19;
+    padding: 1rem;
+    border-radius: 1rem;
+    corner-shape: squircle;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    height: 100%;
+}
+
+.loader {
+    padding: 16px;
+    background: #eeeeeecb;
+    border-radius: 8px;
+    height: 300px;
+    width: 100%;
+}
+
+.loader-title,
+.loader-text {
+    background: #e2e5e7;
+    border-radius: 4px;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+.loader-title {
+    height: 24px;
+    width: 60%;
+    margin-bottom: 12px;
+    margin-top: 9px;
+}
+
+.loader-text {
+    height: 16px;
+    width: 90%;
+    margin-bottom: 8px;
+}
+
+.loader-text:last-child {
+    width: 45%;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+.link {
+    color: #3498db;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    transition: all 0.3s ease-in-out;
+    will-change: text-decoration, color;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+.link:active {
+    color: red;
+}
+
+.link:visited {
+    color: purple;
+}
+
+.error {
+    color: rgba(255, 0, 0, 0.993);
+    text-shadow: 2px 2px 4px rgba(2, 13, 25, 0.2);
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+.error,
+.link {
+    font-size: 1.3rem;
+}
